@@ -2,9 +2,9 @@
 
 const EXAM_ID = "lks-web-technologies-jombang-2027";
 const SCHEMA_VERSION = 1;
-const ATTEMPT_VERSION = 2;
+const ATTEMPT_VERSION = 3;
 const STORAGE_KEY = EXAM_ID + ":attempt:v" + ATTEMPT_VERSION;
-const TIME_LIMIT_MS = 5 * 60 * 60 * 1000;
+const TIME_LIMIT_MS = 450 * 60 * 1000;
 const POINTS_PER_QUESTION = 2;
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 
@@ -15,7 +15,10 @@ const groups = [
   "Bagian D · Target Practice",
   "Bagian E · PHP Native",
   "Bagian F · MySQL dan SQL",
-  "Bagian G · REST API dan Frontend"
+  "Bagian G · REST API dan Frontend",
+  "Bagian H · Speedtest dan Client Side",
+  "Bagian I · PHP Native dan MySQL",
+  "Bagian J · Pendalaman REST API dan Frontend"
 ];
 
 // correctOption is the zero-based index in the authored options, before shuffling.
@@ -559,6 +562,266 @@ const questions = [
       "result.date"
     ],
     correctOption: 1
+  },
+  {
+    id: 51, topic: "Messenger · Pemeriksaan mockup",
+    prompt: "Tim menyiapkan dua mockup berukuran 360 × 640 piksel. Daftar percakapan harus membantu pengguna mengenali lawan bicara dan membaca ringkasan pesan. Layar chat harus menyediakan riwayat dan kontrol kirim. Pembagian elemen mana yang memenuhi kisi-kisi?",
+    options: [
+      "Daftar memuat avatar, nama, dan waktu saja. Chat memuat avatar, nama, menu tiga titik, riwayat, input, dan tombol kirim.",
+      "Daftar memuat nama dan pratinjau. Chat memuat avatar, nama, menu tiga titik, riwayat, input, dan tombol kirim.",
+      "Daftar memuat avatar, nama, dan pratinjau. Chat memuat avatar, nama, menu tiga titik, riwayat, input, dan tombol kirim.",
+      "Daftar memuat avatar, nama, dan pratinjau. Chat memuat avatar, nama, riwayat, input, dan tombol kirim."
+    ],
+    correctOption: 2
+  },
+  {
+    id: 52, topic: "CSS Loading Animation · Jeda antarelemen",
+    prompt: "Empat titik loader memakai periode animasi 800 ms yang sama. Setiap titik mulai 100 ms setelah titik sebelumnya, kecuali titik pertama yang mulai langsung. Apa pengaruh aturan tersebut pada titik keempat?",
+    code: ".dot { animation: pulse 800ms infinite; }\n.dot:nth-child(2) { animation-delay: 100ms; }\n.dot:nth-child(3) { animation-delay: 200ms; }\n.dot:nth-child(4) { animation-delay: 300ms; }",
+    options: [
+      "Titik keempat mulai 300 ms setelah titik pertama, dengan periode pengulangan yang tetap 800 ms.",
+      "Titik keempat mulai bersamaan dengan titik pertama, dengan periode pengulangan 1.100 ms.",
+      "Titik keempat mulai setelah 800 ms, setelah putaran pertama titik awal selesai.",
+      "Titik keempat mulai setelah 300 ms, lalu menunggu 300 ms tambahan di setiap putaran."
+    ],
+    correctOption: 0
+  },
+  {
+    id: 53, topic: "Digital Timer · Lanjut setelah Stop",
+    prompt: "Timer menampilkan tiga digit detik diikuti dua digit sentidetik. Tampilan saat Stop ditekan adalah 012:34. Pengguna menunggu 2 detik, kemudian menekan Start tanpa mereset. Setelah berjalan lagi selama 1,27 detik, apa tampilannya?",
+    options: ["001:27", "014:34", "015:61", "013:61"],
+    correctOption: 3
+  },
+  {
+    id: 54, topic: "Canvas · Menghapus jejak antarframe",
+    prompt: "Animasi pada canvas 400 × 320 piksel meninggalkan jejak lingkaran dari frame sebelumnya. Tampilan seharusnya hanya menunjukkan lingkaran pada posisi terbaru. Apa yang perlu dilakukan pada setiap frame?",
+    options: [
+      "Panggil beginPath() sebelum menggambar lingkaran baru tanpa menghapus piksel lama.",
+      "Panggil clearRect() untuk seluruh canvas, lalu mulai path baru dan gambar lingkaran di posisi terbaru.",
+      "Gambar lingkaran di posisi terbaru, lalu panggil clearRect() untuk seluruh canvas.",
+      "Panggil clearRect() sekali ketika animasi dimulai, lalu gambar lingkaran baru pada semua frame berikutnya."
+    ],
+    correctOption: 1
+  },
+  {
+    id: 55, topic: "Image Card Transition · Urutan baris",
+    prompt: "Gambar dipecah menjadi lima kolom dan tiga baris. Kartu menghilang dari kiri ke kanan, kemudian dilanjutkan ke baris berikutnya. Kartu kiri atas mulai pada 0 ms dan setiap kartu berikutnya mulai 40 ms sesudah kartu sebelumnya. Kapan kartu baris kedua, kolom ketiga mulai menghilang?",
+    options: ["120 ms", "200 ms", "280 ms", "320 ms"],
+    correctOption: 2
+  },
+  {
+    id: 56, topic: "Virus Slayer · Aset rancangan",
+    prompt: "Tim ingin memenuhi jumlah minimum rancangan PNG untuk Virus Slayer. Paket aset mana yang memenuhi ketentuan desain dan bisa menyediakan ikon untuk favicon?",
+    options: [
+      "Satu PNG layar instruksi, satu PNG layar permainan, dan satu PNG ikon permainan.",
+      "Satu PNG layar instruksi dan dua PNG layar permainan pada ukuran viewport berbeda.",
+      "Satu PNG layar permainan serta dua variasi PNG ikon permainan.",
+      "Satu PNG layar instruksi dan satu PNG layar permainan serta ikon yang hanya ada di CSS."
+    ],
+    correctOption: 0
+  },
+  {
+    id: 57, topic: "PHP Calendar · Jumlah hari pada Februari",
+    prompt: "Kalender menggunakan format('t') untuk memperoleh jumlah hari dalam bulan yang ditampilkan. Apa keluaran kode ini untuk Februari 2028 dan Februari 2100?",
+    code: "$first = new DateTimeImmutable('2028-02-01');\n$second = new DateTimeImmutable('2100-02-01');\necho $first->format('t') . ' / ' . $second->format('t');",
+    options: ["28 / 28", "29 / 28", "29 / 29", "28 / 29"],
+    correctOption: 1
+  },
+  {
+    id: 58, topic: "PHP Native · Elemen XML berulang",
+    prompt: "Output yang diminta adalah array JSON [\"Melati\",\"Kenanga\"]. Kode mana yang mengambil semua elemen spot sesuai urutan dan menyandikannya menjadi satu array?",
+    code: "$xml = simplexml_load_string('<spots><spot>Melati</spot><spot>Kenanga</spot></spots>');\n$names = [];",
+    options: [
+      "echo json_encode([(string) $xml->spot[0]]);",
+      "foreach ($xml->spot as $spot) { echo json_encode((string) $spot); }",
+      "foreach ($xml->spot as $spot) { $names['spot'] = (string) $spot; } echo json_encode($names);",
+      "foreach ($xml->spot as $spot) { $names[] = (string) $spot; } echo json_encode($names);"
+    ],
+    correctOption: 3
+  },
+  {
+    id: 59, topic: "MySQL · Konsultasi yang belum ditinjau",
+    prompt: "Kolom reviewed_at bertipe DATETIME dan boleh bernilai NULL. Setelah peninjauan, kolom itu berisi waktu peninjauan. Kondisi mana yang memilih semua konsultasi yang belum ditinjau?",
+    options: [
+      "WHERE reviewed_at IS NULL",
+      "WHERE reviewed_at = NULL",
+      "WHERE reviewed_at IS NOT NULL",
+      "WHERE reviewed_at <> NULL"
+    ],
+    correctOption: 0
+  },
+  {
+    id: 60, topic: "SQL · Riwayat yang paling baru",
+    prompt: "Dashboard menampilkan satu riwayat terkini untuk peserta 8. Baris diprioritaskan berdasarkan tanggal terbaru. Jika tanggalnya sama, pilih id terbesar. Bagian akhir query mana yang memenuhi aturan tersebut?",
+    code: "SELECT id, appointment_date\nFROM vaccinations\nWHERE participant_id = 8",
+    options: [
+      "ORDER BY appointment_date ASC, id DESC LIMIT 1;",
+      "ORDER BY id DESC, appointment_date DESC LIMIT 1;",
+      "ORDER BY appointment_date DESC, id DESC LIMIT 1;",
+      "ORDER BY appointment_date DESC, id ASC LIMIT 1;"
+    ],
+    correctOption: 2
+  },
+  {
+    id: 61, topic: "REST API · Keluar dari sesi",
+    prompt: "Menurut kontrak API, rute /api/v1/auth/logout mengakhiri sesi pengguna. Jika server merespons HTTP 200 dengan pesan Logout success, alur frontend mana yang sesuai?",
+    options: [
+      "Kirim GET ke rute logout. Setelah respons sukses, tetap tampilkan dashboard.",
+      "Kirim POST ke rute logout. Setelah respons sukses, hapus status masuk di frontend dan arahkan pengguna ke halaman login.",
+      "Kirim POST ke rute login. Setelah respons sukses, hapus pesan di dashboard.",
+      "Kirim POST ke rute logout. Setelah respons sukses, pertahankan status masuk agar dashboard tetap terbuka."
+    ],
+    correctOption: 1
+  },
+  {
+    id: 62, topic: "Frontend · Belum ada konsultasi",
+    prompt: "Endpoint konsultasi memakai null ketika peserta belum pernah mengajukan konsultasi. Respons yang diterima adalah { \"consultation\": null }. Apa yang perlu ditampilkan pada bagian My Consultation?",
+    options: [
+      "Status pending dan sembunyikan tautan untuk membuat pengajuan.",
+      "Status accepted dan tampilkan tautan pendaftaran langsung.",
+      "Status rejected dan tampilkan catatan dokter kosong.",
+      "Tautan untuk mengajukan konsultasi dengan keterangan bahwa belum ada pengajuan."
+    ],
+    correctOption: 3
+  },
+  {
+    id: 63, topic: "Frontend · Isian konsultasi bersyarat",
+    prompt: "Form konsultasi memiliki dua dropdown yang berdiri sendiri, yaitu Riwayat penyakit dan Gejala saat ini. Masing-masing membuka kolom penjelasan hanya jika dipilih Ya. Peserta memilih Ya untuk riwayat dan Tidak untuk gejala. Bagaimana tampilan form?",
+    options: [
+      "Kedua kolom penjelasan terlihat karena ada satu jawaban Ya.",
+      "Hanya kolom penjelasan gejala yang terlihat.",
+      "Hanya kolom penjelasan riwayat yang terlihat.",
+      "Kedua kolom penjelasan tersembunyi sampai kedua dropdown bernilai Ya."
+    ],
+    correctOption: 2
+  },
+  {
+    id: 64, topic: "REST API · Sesi kedaluwarsa",
+    prompt: "Permintaan daftar lokasi mengembalikan HTTP 401 dengan pesan Unauthorized user ketika sesi peserta kedaluwarsa. Bagaimana frontend membedakan kondisi ini dari daftar lokasi yang memang kosong?",
+    options: [
+      "Pada 401, tampilkan pesan sesi dan arahkan pengguna untuk masuk kembali. Tampilkan pesan daftar kosong jika respons berhasil memuat array kosong.",
+      "Tampilkan pesan daftar kosong untuk 401 maupun array kosong pada respons berhasil.",
+      "Pada 401, pertahankan status masuk dan tampilkan lokasi terakhir sebagai respons baru.",
+      "Pada 401, minta peserta memilih wilayah lain sebelum menampilkan status sesi."
+    ],
+    correctOption: 0
+  },
+  {
+    id: 65, topic: "REST API · Tanggal bawaan",
+    prompt: "Kontrak detail lokasi menetapkan bahwa parameter date bersifat opsional dan server memakai tanggal hari ini jika parameter dihilangkan. Peserta baru saja membuka detail lokasi 4 tanpa memilih tanggal. Permintaan mana yang menggunakan perilaku bawaan ini?",
+    code: "GET /api/v1/spots/{spot_id}\nParameter sesi telah disertakan untuk semua opsi.",
+    options: [
+      "GET /api/v1/spots/4?date=all",
+      "POST /api/v1/spots/4",
+      "GET /api/v1/spots/4",
+      "GET /api/v1/spots?date=latest"
+    ],
+    correctOption: 2
+  },
+  {
+    id: 66, topic: "Frontend · Daftar lokasi per wilayah",
+    prompt: "Peserta berada di wilayah 7. Pada data uji di bawah, antarmuka harus menampilkan semua lokasi dari wilayah peserta. Kombinasi mana yang tampil?",
+    code: "Melati   | regional_id = 7\nAnggrek  | regional_id = 8\nTeratai  | regional_id = 7\nMawar    | regional_id = 9",
+    options: [
+      "Melati dan Anggrek",
+      "Melati dan Teratai",
+      "Teratai dan Mawar",
+      "Anggrek, Teratai, dan Mawar"
+    ],
+    correctOption: 1
+  },
+  {
+    id: 67, topic: "Frontend · Ketersediaan dari JSON",
+    prompt: "Kartu lokasi harus menampilkan nama vaksin yang tersedia. Dalam data fiktif berikut, true menandakan tersedia dan false menandakan tidak tersedia. Nama apa yang ditampilkan pada daftar tersedia?",
+    code: "{\n  \"available_vaccines\": {\n    \"Vaksin A\": false,\n    \"Vaksin B\": true,\n    \"Vaksin C\": true\n  }\n}",
+    options: [
+      "Vaksin A saja",
+      "Vaksin A dan Vaksin B",
+      "Vaksin A, Vaksin B, dan Vaksin C",
+      "Vaksin B dan Vaksin C"
+    ],
+    correctOption: 3
+  },
+  {
+    id: 68, topic: "Frontend · Kelayakan lokasi",
+    prompt: "Seorang peserta akan mendaftar dosis pertama. Pada kontrak aplikasi, serve 1 melayani dosis pertama, serve 2 melayani dosis kedua, dan serve 3 melayani keduanya. Dari ketiga kartu di bawah, mana yang dapat dipilih?",
+    code: "Melati  | serve = 1\nAnggrek | serve = 2\nTeratai | serve = 3",
+    options: [
+      "Melati dan Teratai",
+      "Anggrek dan Teratai",
+      "Teratai saja",
+      "Melati dan Anggrek"
+    ],
+    correctOption: 0
+  },
+  {
+    id: 69, topic: "REST API · Aturan jarak tanggal",
+    prompt: "Aturan pada aplikasi latihan mengizinkan pendaftaran tahap kedua paling cepat 30 hari kalender setelah tahap pertama selesai. Data fiktif mencatat tahap pertama selesai pada 1 Juli 2027. Tanggal paling awal mana yang memenuhi aturan perangkat lunak tersebut?",
+    options: ["30 Juli 2027", "31 Juli 2027", "1 Agustus 2027", "31 Agustus 2027"],
+    correctOption: 1
+  },
+  {
+    id: 70, topic: "Frontend · Kedua catatan selesai",
+    prompt: "Respons riwayat menunjukkan catatan pertama dan catatan kedua sama-sama berstatus done. Aplikasi hanya menyediakan dua tahap pendaftaran. Bagaimana dashboard harus menyajikan hasil itu?",
+    options: [
+      "Tampilkan catatan kedua saja dan aktifkan tautan pendaftaran baru.",
+      "Tampilkan tautan pendaftaran tahap pertama dan sembunyikan semua catatan lama.",
+      "Tampilkan kedua catatan sebagai pengajuan yang menunggu persetujuan.",
+      "Tampilkan rincian kedua catatan yang selesai dan hentikan penawaran pendaftaran berikutnya."
+    ],
+    correctOption: 3
+  },
+  {
+    id: 71, topic: "REST API · Membaca nomor antrean",
+    prompt: "Objek respons sudah dibaca ke variabel result. Ekspresi mana yang mengambil nomor antrean untuk pendaftaran kedua?",
+    code: "{\n  \"vaccinations\": {\n    \"first\": { \"dose\": 1, \"queue\": 11 },\n    \"second\": { \"dose\": 2, \"queue\": 3 }\n  }\n}",
+    options: [
+      "result.vaccinations.second.queue",
+      "result.vaccinations.first.queue",
+      "result.vaccinations.second.dose",
+      "result.second.queue"
+    ],
+    correctOption: 0
+  },
+  {
+    id: 72, topic: "Frontend · Rincian riwayat",
+    prompt: "Kartu riwayat yang selesai perlu menampilkan nama lokasi dan nama petugas. Variabel item berisi satu catatan seperti di bawah. Pasangan ekspresi mana yang mengambil kedua nama dalam urutan tersebut?",
+    code: "{\n  \"status\": \"done\",\n  \"spot\": { \"name\": \"Melati\" },\n  \"vaccine\": { \"name\": \"Vaksin A\" },\n  \"vaccinator\": { \"name\": \"Rani\" }\n}",
+    options: [
+      "item.vaccine.name dan item.vaccinator.name",
+      "item.spot.name dan item.vaccine.name",
+      "item.spot.name dan item.vaccinator.name",
+      "item.vaccinator.name dan item.spot.name"
+    ],
+    correctOption: 2
+  },
+  {
+    id: 73, topic: "Frontend · Pembagian nomor antrean",
+    prompt: "Satu lokasi memiliki kapasitas 18 slot yang dibagi rata ke tiga sesi. Nomor antrean dimulai dari 1 dan diberikan berurutan, sesi pertama dahulu lalu sesi kedua dan ketiga. Nomor mana yang termasuk sesi kedua?",
+    options: ["6–11", "7–12", "8–13", "13–18"],
+    correctOption: 1
+  },
+  {
+    id: 74, topic: "Frontend · Penanda slot",
+    prompt: "Dalam rancangan kisi-kisi, slot yang telah diisi peserta lain harus dibedakan dari slot milik peserta yang sedang masuk. Kombinasi gaya mana yang diminta?",
+    options: [
+      "Latar hijau untuk slot peserta lain dan bingkai biru untuk slot sendiri.",
+      "Bingkai biru untuk slot peserta lain dan latar hijau untuk slot sendiri.",
+      "Latar biru untuk kedua jenis slot dengan nomor yang berbeda.",
+      "Bingkai hijau untuk slot peserta lain dan latar biru untuk slot sendiri."
+    ],
+    correctOption: 3
+  },
+  {
+    id: 75, topic: "REST API · Respons pendaftaran sukses",
+    prompt: "Peserta menekan tombol daftar dan aplikasi mengirim POST /api/v1/vaccinations. Server mengembalikan HTTP 200 dan pesan pendaftaran berhasil. Alur mana yang membuat peserta dapat melihat hasil pendaftaran di dashboard sesuai kisi-kisi?",
+    options: [
+      "Tampilkan pesan berhasil, arahkan peserta ke dashboard, lalu tampilkan catatan pendaftaran terbaru.",
+      "Arahkan ke dashboard sebelum respons diterima dan tampilkan riwayat lama sebagai hasil akhir.",
+      "Kirim ulang POST yang sama ketika dashboard dibuka untuk membuat catatan pendaftaran.",
+      "Tampilkan pesan gagal dan minta peserta mengisi ulang form setiap kali menerima HTTP 200."
+    ],
+    correctOption: 0
   }
 ];
 
@@ -719,7 +982,10 @@ function getQuestionGroup(questionId) {
   if (questionId <= 25) return groups[3];
   if (questionId <= 35) return groups[4];
   if (questionId <= 45) return groups[5];
-  return groups[6];
+  if (questionId <= 50) return groups[6];
+  if (questionId <= 56) return groups[7];
+  if (questionId <= 60) return groups[8];
+  return groups[9];
 }
 
 function renderAttempt(next) {
@@ -877,6 +1143,7 @@ function getScore(saved) {
 function renderResult() {
   const score = getScore(attempt);
   get("result-score").textContent = score.total;
+  get("result-maximum").textContent = " / " + score.maximum;
   get("result-correct").textContent = score.correct;
   get("result-incorrect").textContent = score.incorrect;
   get("result-unanswered").textContent = score.unanswered;
