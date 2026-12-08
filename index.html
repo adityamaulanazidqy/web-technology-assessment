@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ee">
+  <meta name="description" content="Katalog demo interaktif untuk 25 soal latihan Web Technologies siswa SMK TI.">
+  <title>Lab Web · Web Technologies</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a href="#konten" class="skip-link">Lewati ke konten</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="#katalog"><span class="brand-mark" aria-hidden="true">↗</span> Lab Web</a>
+      <nav aria-label="Navigasi utama"><a href="#katalog">Katalog latihan <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </header>
+
+  <main id="konten" tabindex="-1">
+    <section class="demo" id="messenger" aria-labelledby="messenger-title">
+      <header class="demo-header">
+        <a class="back-link" href="#katalog">← Katalog latihan</a>
+        <p class="exercise-label">Soal 01–03</p>
+        <h1 id="messenger-title" tabindex="-1">Messenger</h1>
+        <p>Daftar percakapan, ruang chat, dan pengiriman pesan.</p>
+      </header>
+      <div class="demo-body centered">
+        <div class="messenger">
+          <section id="conversation-list" class="messenger-panel" aria-labelledby="conversation-title">
+            <header class="messenger-top"><h2 id="conversation-title" tabindex="-1">Percakapan</h2></header>
+            <ul id="conversation-items" class="conversation-items"></ul>
+          </section>
+          <section id="conversation-detail" class="messenger-panel" aria-labelledby="contact-name" hidden>
+            <header class="messenger-top chat-top">
+              <button type="button" class="chat-back" id="chat-back" aria-label="Kembali ke daftar percakapan">←</button>
+              <span class="avatar" id="contact-avatar" aria-hidden="true"></span>
+              <h2 id="contact-name" tabindex="-1"></h2>
+              <details class="chat-menu">
+                <summary aria-label="Menu percakapan">···</summary>
+                <p>Pencatatan pesan berlaku selama halaman ini terbuka.</p>
+              </details>
+            </header>
+            <div id="chat-messages" class="chat-messages" role="log" aria-label="Pesan" tabindex="0"></div>
+            <form id="chat-form" class="chat-form">
+              <label class="sr-only" for="chat-input">Tulis pesan</label>
+              <input id="chat-input" placeholder="Tulis pesan…" autocomplete="off">
+              <button type="submit" class="button">Send</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo" id="loader" aria-labelledby="loader-title">
+      <header class="demo-header">
+        <a class="back-link" href="#katalog">← Katalog latihan</a>
+        <p class="exercise-label">Soal 04</p>
+        <h1 id="loader-title" tabindex="-1">CSS Loading Animation</h1>
+        <p>Empat warna bergerak bergantian dengan CSS <code>@keyframes</code>.</p>
+      </header>
+      <div class="demo-body centered">
+        <div class="demo-surface loader-stage">
+          <div class="loader" role="status" aria-label="Animasi memuat"><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo" id="timer" aria-labelledby="timer-title">
+      <header class="demo-header">
+        <a class="back-link" href="#katalog">← Katalog latihan</a>
+        <p class="exercise-label">Soal 05</p>
+        <h1 id="timer-title" tabindex="-1">Digital Timer</h1>
+        <p>Penghitung detik dan sentidetik dengan batas 999:59.</p>
+      </header>
+      <div class="demo-body centered">
+        <div class="demo-surface timer-stage">
+          <output id="timer-value" aria-label="Detik dan sentidetik" aria-live="off">000:00</output>
+          <div class="actions">
+            <button type="button" id="timer-start" class="button">Start Timer</button>
+            <button type="button" id="timer-stop" class="button secondary" disabled>Stop Timer</button>
+            <button type="button" id="timer-reset" class="button secondary">Reset Timer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo" id="canvas-gerak" aria-labelledby="canvas-motion-title">
+      <header class="demo-header">
+        <a class="back-link" href="#katalog">← Katalog latihan</a>
+        <p class="exercise-label">Soal 06</p>
+        <h1 id="canvas-motion-title" tabindex="-1">Canvas Animation</h1>
+        <p>Lingkaran bergerak dari kiri ke kanan pada canvas 400 × 320 piksel.</p>
+      </header>
+      <div class="demo-body centered">
+        <canvas class="canvas-stage" id="motion-canvas" width="400" height="320" aria-label="Lingkaran bergerak mendatar">Animasi lingkaran bergerak dari kiri ke kanan.</canvas>
+      </div>
+    </section>
+
+    <section class="demo" id="transisi-gambar" aria-labelledby="tiles-title">
+      <header class="demo-header">
+        <a class="back-link" href="#katalog">← Katalog latihan</a>
+        <p class="exercise-label">Soal 07</p>
+        <h1 id="tiles-title" tabindex="-1">Image Card Transition</h1>
+        <p>Satu gambar tersusun dari 15 potongan dalam grid 5 × 3.</p>
+      </header>
+      <div class="demo-body">
+        <div id="image-tiles" class="image-tiles" role="img" aria-label="Papan sirkuit tersusun dari 15 potongan gambar"></div>
+        <div class="actions body-actions">
+          <button type="button" id="tiles-hide" class="button">Hilangkan potongan</button>
+          <button type="button" id="tiles-show" class="button secondary">Tampilkan kembali</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo" id="profil" aria-labelledby="profile-title">
+      <header class="demo-header">
+        <a class="back-link" href="#katalog">← Katalog latihan</a>
+        <p class="exercise-label">Soal 08</p>
+        <h1 id="profile-title" tabindex="-1">Profil Peserta</h1>
+        <p>Contoh halaman profil semantik yang menyesuaikan ukuran layar.</p>
+      </header>
+      <div class="demo-body">
+        <article class="profile demo-surface" aria-labelledby="profil-identitas">
+          <header class="profile-header">
+            <strong>Portofolio Intan</strong>
+            <nav aria-label="Bagian profil">
+              <a href="#profil-identitas">Identitas</a><a href="#profil-kemampuan">Kemampuan</a><a href="#profil-proyek">Proyek</a><a href="#profil-kontak">Kontak</a>
+            </nav>
+          </header>
+          <section class="profile-intro" aria-labelledby="profil-identitas">
+            <div><h2 id="profil-identitas" tabindex="-1">Intan Prameswari</h2>
+              <p>Siswa SMK jurusan Pengembangan Perangkat Lunak dan Gim yang belajar membuat antarmuka web dan visualisasi data.</p></div>
+            <img data-media="keyboard" alt="Papan ketik mekanis di meja kerja pengembangan web" width="400" height="300">
+          </section>
+          <section class="profile-section" aria-labelledby="profil-kemampuan">
+            <h2 id="profil-kemampuan" tabindex="-1">Kemampuan</h2>
+            <ul class="skill-list"><li>HTML semantik</li><li>CSS responsif</li><li>JavaScript</li><li>Canvas 2D</li></ul>
+          </section>
+          <section class="profile-section" aria-labelledby="profil-proyek">
+            <h2 id="profil-proyek" tabindex="-1">Proyek</h2>
+            <div class="profile-projects">
+              <article><h3>Grafik hasil latihan</h3><p>Visualisasi data dengan skala yang mengikuti nilai tertinggi.</p><a href="#grafik">Buka demo grafik →</a></article>
+              <article><h3>Galeri teknologi</h3><p>Media responsif dengan gambar, audio, dan video.</p><a href="#galeri">Buka galeri →</a></article>
+            </div>
+          </section>
+          <footer class="profile-footer"><h2 id="profil-kontak" tabindex="-1">Kontak</h2><p><a href="mailto:intan@example.com">intan@example.com</a></p></footer>
+        </article>
+      </div>
+    </section>
+
+    <section class="demo" id="pendaftaran" aria-labelledby="registration-title">
+      <header class="demo-header">
+        <a class="back-link" href="#katalog">← Katalog latihan</a>
+        <p class="exercise-label">Soal 09</p>
+        <h1 id="registration-title" tabindex="-1">Form Pendaftaran Peserta</h1>
+        <p>Lengkapi semua kolom bertanda bintang untuk melihat ringkasan.</p>
+      </header>
+      <div class="demo-body">
+        <form id="registration-form" class="demo-surface registration-form" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="participant-name">Nama lengkap *</label><input id="participant-name" name="name" autocomplete="name" aria-describedby="participant-name-error" required><p class="field-error" id="participant-name-error"></p></div>
+            <div class="field"><label for="participant-email">Email *</label><input id="participant-email" name="email" type="email" autocomplete="email" aria-describedby="participant-email-error" required><p class="field-error" id="participant-email-error"></p></div>
+            <div class="field"><label for="participant-phone">Nomor telepon *</label><input id="participant-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="participant-phone-error" required><p class="field-error" id="participant-phone-error"></p></div>
+            <div class="field"><label for="participant-school">Asal sekolah *</label><input id="participant-school" name="school" autocomplete="organization" aria-describedby="participant-school-error" required><p class="field-error" id="participant-school-error"></p></div>
+            <div class="field"><label for="participant-date">Tanggal lahir *</label><input id="participant-date" name="birthDate" type="date" autocomplete="bday" aria-describedby="participant-date-error" required><p class="field-error" id="participant-date-error"></p></div>
+            <div class="field"><label for="participant-interest">Bidang minat *</label><select id="participant-interest" name="interest" aria-describedby="participant-interest-error" required><option value="">Pilih bidang</option><option>Desain antarmuka</option><option>Pengembangan frontend</option><option>Visualisasi data</option><option>Pengembangan game</option></select><p class="field-error" id="participant-interest-error"></p></div>
+          </div>
+          <button type="submit" class="button">Lihat ringkasan</button>
+          <section id="registration-result" class="registration-result" aria-labelledby="registration-result-title" hidden>
+            <h2 id="registration-result-title" tabindex="-1">Ringkasan pendaftaran</h2><dl id="registration-summary"></dl>
+          </section>
+        </form>
+      </div>
+    </section>
+
+    <section class="demo" id="galeri" aria-labelledby="gallery-title">
+      <header class="demo-header">
+        <a class="back-link" href="#katalog">← Katalog latihan</a>
+        <p class="exercise-label">Soal 10</p>
+        <h1 id="gallery-title" tabindex="-1">Galeri Teknologi</h1>
+        <p>Enam gambar perangkat, satu audio, dan satu video.</p>
+      </header>
+      <div class="demo-body">
+        <div class="media-grid">
+          <figure><img data-media="circuit" alt="Papan sirkuit hijau dengan komponen elektronik" width="400" height="300"><figcaption>Papan komputer</figcaption></figure>
+          <figure><img data-media="server" alt="Rak server dengan lampu indikator biru dan hijau" width="400" height="300"><figcaption>Rak server</figcaption></figure>
+          <figure><img data-media="keyboard" alt="Papan ketik mekanis berwarna terang di meja kayu" width="400" height="300"><figcaption>Papan ketik mekanis</figcaption></figure>
+          <figure><img data-media="robot" alt="Lengan robot presisi memegang komponen kecil" width="400" height="300"><figcaption>Robotika</figcaption></figure>
+          <figure><img data-media="headset" alt="Perangkat realitas virtual dengan latar ungu" width="400" height="300"><figcaption>Realitas virtual</figcaption></figure>
+          <figure><img data-media="network" alt="Kabel jaringan jingga terhubung ke sakelar jaringan" width="400" height="300"><figcaption>Jaringan komputer</figcaption></figure>
+        </div>
+        <div class="media-players">
+          <figure class="demo-surface"><figcaption id="audio-title">Sinyal digital · Audio sintetis</figcaption><audio id="gallery-audio" data-media="audio" controls preload="none" aria-labelledby="audio-title">Peramban ini tidak dapat memutar audio.</audio></figure>
+          <figure class="demo-surface"><figcaption id="video-title">Dari sirkuit ke jaringan · Video tanpa dialog</figcaption><video id="gallery-video" data-media="video" controls playsinline preload="none" width="480" height="270" aria-labelledby="video-title">Peramban ini tidak dapat memutar video.</video></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo" id="pointer" aria-labelledby="pointer-title">
+      <header class="demo-header">
+        <a class="back-link" href="#katalog">← Katalog latihan</a>
+        <p class="exercise-label">Soal 11</p>
+        <h1 id="pointer-title" tabindex="-1">Custom Mouse Pointer</h1>
+        <p>Gerakkan pointer di area demo. Tombol tetap dapat diklik.</p>
+      </header>
+      <div class="demo-body">
+        <div id="pointer-area" class="interaction-stage">
+          <span id="custom-pointer" class="custom-pointer" aria-hidden="true" hidden></span>
+          <button type="button" id="pointer-button" class="button">Coba klik</button>
+        </div>
+        <p class="body-status" id="pointer-status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="demo" id="ripple" aria-labelledby="ripple-title">
+      <header class="demo-header">
+        <a class="back-link" href="#katalog">← Katalog latihan</a>
+        <p class="exercise-label">Soal 12</p>
+        <h1 id="ripple-title" tabindex="-1">Click Ripple Animation</h1>
+        <p>Klik atau ketuk di mana saja pada area demo.</p>
+      </header>
+      <div class="demo-body">
+        <button type="button" id="ripple-area" class="interaction-stage ripple-stage" aria-label="Buat efek ripple"><span>Klik untuk membuat ripple</span></button>
+      </div>
+    </section>
+
+    <section class="demo" id="canvas-hover" aria-labelledby="canvas-hover-title">
+      <header class="demo-header">
+        <a class="back-link" href="#katalog">← Katalog latihan</a>
+        <p class="exercise-label">Soal 13</p>
+        <h1 id="canvas-hover-title" tabindex="-1">Canvas Hover</h1>
+        <p>Gerakkan pointer di atas canvas 400 × 400 atau gunakan tombol panah saat canvas terfokus.</p>
+      </header>
+      <div class="demo-body centered">
+        <canvas class="canvas-stage hover-canvas" id="hover-canvas" width="400" height="400" tabindex="0" aria-label="Bola mengikuti pointer dan tombol panah">Bola mengikuti gerakan pointer di dalam canvas.</canvas>
+      </div>
+    </section>
+
+    <section class="demo" id="grafik" aria-labelledby="chart-title">
+      <header class="demo-header">
+        <a class="back-link" href="#katalog">← Katalog latihan</a>
+        <p class="exercise-label">Soal 14</p>
+        <h1 id="chart-title" tabindex="-1">Dynamic Bar Chart</h1>
+        <p>Buat data acak dan lihat skala grafik menyesuaikan nilai tertinggi.</p>
+      </header>
+      <div class="demo-body">
+        <div class="demo-surface chart-card">
+          <div class="actions"><button type="button" id="chart-generate" class="button">Generate Data</button><button type="button" id="chart-reset" class="button secondary">Reset</button></div>
+          <p id="chart-status" class="body-status" role="status"></p>
+          <div id="chart-scroll" class="chart-scroll" role="region" tabindex="0" aria-label="Grafik batang yang bisa digulir" hidden><div id="chart-figure" class="chart-figure"></div></div>
+          <details id="chart-details" class="chart-details" hidden>
+            <summary>Lihat data grafik</summary>
+            <table><caption class="sr-only">Nama dan nilai pada grafik</caption><thead><tr><th scope="col">Nama</th><th scope="col">Nilai</th></tr></thead><tbody id="chart-data"></tbody></table>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo" id="tabel" aria-labelledby="table-title">
+      <header class="demo-header">
+        <a class="back-link" href="#katalog">← Katalog latihan</a>
+        <p class="exercise-label">Soal 15</p>
+        <h1 id="table-title" tabindex="-1">Tabel dan Pencarian</h1>
+        <p>Cari peserta menurut nama dan saring hasilnya menurut sekolah.</p>
+      </header>
+      <div class="demo-body">
+        <div class="demo-surface participants-card">
+          <div class="table-controls">
+            <div class="field"><label for="participant-search">Cari nama</label><input id="participant-search" type="search" placeholder="Contoh: Intan"></div>
+            <div class="field"><label for="school-filter">Asal sekolah</label><select id="school-filter"><option value="">Semua sekolah</option></select></div>
+          </div>
+          <p id="table-status" class="body-status" role="status"></p>
+          <div class="table-scroll">
+            <table><caption class="sr-only">Daftar peserta latihan Web Technologies</caption><thead><tr><th scope="col">Nama</th><th scope="col">Asal sekolah</th><th scope="col">Nilai</th></tr></thead><tbody id="participants-body"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo game-view" id="virus-slayer" aria-labelledby="virus-title">
+      <div class="game-shell virus-shell">
+        <a class="game-back" href="#katalog">← Katalog latihan</a>
+        <div class="game-stage virus-stage">
+          <div id="virus-board" class="game-board" hidden>
+            <header class="game-hud">
+              <div class="hud-title"><strong>Virus Slayer</strong><span id="virus-player"></span></div>
+              <div class="hud-stat"><span>Waktu</span><strong id="virus-time">00:00</strong></div>
+              <div class="hud-stat"><span>Skor</span><strong id="virus-score">0</strong></div>
+              <div class="hud-stat"><span>Fail</span><strong id="virus-fails">0 / 10</strong></div>
+              <button type="button" id="virus-pause" class="button game-button">Pause</button>
+            </header>
+            <p class="sr-only">Hancurkan virus ketika memasuki zona bahaya. Gunakan tombol D, F, J, K atau tombol Vaksin.</p>
+            <div id="virus-lanes" class="virus-lanes" aria-hidden="true">
+              <div class="virus-lane"><span class="lane-light"></span></div><div class="virus-lane"><span class="lane-light"></span></div>
+              <div class="virus-lane"><span class="lane-light"></span></div><div class="virus-lane"><span class="lane-light"></span></div>
+              <span class="danger-label">Zona bahaya</span>
+            </div>
+            <div id="virus-controls" class="virus-controls" aria-label="Tombol vaksin">
+              <button type="button" data-lane="0"><kbd>D</kbd> <span>Vaksin</span></button><button type="button" data-lane="1"><kbd>F</kbd> <span>Vaksin</span></button>
+              <button type="button" data-lane="2"><kbd>J</kbd> <span>Vaksin</span></button><button type="button" data-lane="3"><kbd>K</kbd> <span>Vaksin</span></button>
+            </div>
+          </div>
+          <div id="virus-welcome" class="game-welcome">
+            <div class="game-emblem virus-emblem" aria-hidden="true"><img id="virus-icon" alt="" width="80" height="80"></div>
+            <p class="game-exercise">Soal 16–20</p>
+            <h1 id="virus-title" tabindex="-1">Virus Slayer</h1>
+            <p>Tekan <kbd>D</kbd>, <kbd>F</kbd>, <kbd>J</kbd>, atau <kbd>K</kbd> saat virus masuk zona bahaya. Permainan berakhir pada 10 fail.</p>
+            <p>Gunakan <kbd>Esc</kbd> untuk jeda atau melanjutkan.</p>
+            <form id="virus-form" class="game-form">
+              <div class="field"><label for="virus-name">Nama pemain</label><input id="virus-name" name="username" maxlength="30" required autocomplete="off"></div>
+              <button type="submit" id="virus-play" class="button game-primary" disabled>Play</button>
+            </form>
+            <details class="game-design"><summary>Aset desain PNG</summary><ul><li><a id="virus-design-welcome" download="virus-slayer-instruksi.png">Layar instruksi</a></li><li><a id="virus-design-game" download="virus-slayer-permainan.png">Layar permainan</a></li><li><a id="virus-design-icon" download="virus-slayer-ikon.png">Ikon</a></li></ul></details>
+          </div>
+          <div id="virus-countdown" class="game-overlay countdown-overlay" hidden><p class="game-countdown" id="virus-count" tabindex="-1" role="status"></p></div>
+          <div id="virus-paused" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="virus-paused-title" hidden>
+            <div class="game-dialog"><h2 id="virus-paused-title">Permainan dijeda</h2><div class="actions"><button type="button" id="virus-continue" class="button game-primary">Continue</button><button type="button" id="virus-restart" class="button game-button">Restart</button><a href="#katalog" class="button game-button">Katalog</a></div></div>
+          </div>
+          <div id="virus-result" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="virus-result-title" hidden>
+            <div class="game-dialog"><h2 id="virus-result-title" tabindex="-1">Game Over</h2><dl class="game-summary" id="virus-summary"></dl><div class="actions"><button type="button" id="virus-result-restart" class="button game-primary">Restart</button><a href="#katalog" class="button game-button">Katalog</a></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo game-view" id="target-practice" aria-labelledby="shooter-title">
+      <div class="game-shell shooter-shell">
+        <a class="game-back" href="#katalog">← Katalog latihan</a>
+        <div class="game-stage shooter-stage">
+          <div id="shooter-board" class="game-board" hidden>
+            <header class="game-hud">
+              <div class="hud-title"><strong>Target Practice</strong><span id="shooter-player"></span></div>
+              <div class="hud-stat"><span>Waktu</span><strong id="shooter-time">30 dtk</strong></div>
+              <div class="hud-stat"><span>Skor</span><strong id="shooter-score">0</strong></div>
+              <div class="hud-stat shooter-weapon-stat"><span>Senjata</span><strong id="shooter-weapon">Pulse</strong></div>
+              <button type="button" id="shooter-swap" class="button game-button" aria-label="Ganti senjata">Ganti</button>
+              <button type="button" id="shooter-pause" class="button game-button">Pause</button>
+            </header>
+            <div class="shooter-content">
+              <div id="shooter-field" class="shooter-field" role="group" aria-label="Arena target" tabindex="-1">
+                <div id="shooter-aim" class="shooter-aim" aria-hidden="true" hidden><span></span></div>
+              </div>
+              <section class="shoot-history" aria-labelledby="history-title"><h2 id="history-title">Shoot history</h2><p id="history-empty">Belum ada tembakan.</p><ol id="shoot-history" reversed></ol></section>
+            </div>
+          </div>
+          <div id="shooter-welcome" class="game-welcome shooter-welcome">
+            <div class="game-emblem target-emblem" aria-hidden="true"></div>
+            <p class="game-exercise">Soal 21–25</p>
+            <h1 id="shooter-title" tabindex="-1">Target Practice</h1>
+            <p>Atur sesi latihan, lalu klik target untuk mencetak skor.</p>
+            <form id="shooter-form" class="game-form">
+              <div class="field"><label for="shooter-name">Nama pemain</label><input id="shooter-name" name="username" maxlength="30" required autocomplete="off"></div>
+              <div class="shooter-options">
+                <div class="field"><label for="shooter-level">Level</label><select id="shooter-level" name="level"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div>
+                <div class="field"><label for="shooter-tool">Senjata</label><select id="shooter-tool" name="weapon"><option value="pulse">Pulse</option><option value="nova">Nova</option></select></div>
+                <div class="field"><label for="shooter-shape">Bentuk target</label><select id="shooter-shape" name="target"><option value="circle">Lingkaran</option><option value="square">Kotak</option><option value="diamond">Wajik</option></select></div>
+              </div>
+              <div class="actions"><button type="submit" id="shooter-play" class="button game-primary" disabled>Play Game</button><button type="button" id="shooter-instructions-open" class="button game-button">Petunjuk</button></div>
+            </form>
+          </div>
+          <div id="shooter-instructions" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="shooter-instructions-title" hidden>
+            <div class="game-dialog"><div class="dialog-heading"><h2 id="shooter-instructions-title">Petunjuk</h2><button type="button" id="shooter-instructions-close" class="button game-button" aria-label="Tutup petunjuk">×</button></div>
+              <ul class="instruction-list"><li>Klik target untuk mendapat 1 poin. Tembakan meleset mengurangi waktu 5 detik.</li><li>Tekan <kbd>Space</kbd> untuk mengganti senjata dan <kbd>Esc</kbd> untuk menjeda.</li><li>Gunakan Tab untuk memilih target, lalu Enter untuk menembak.</li></ul>
+            </div>
+          </div>
+          <div id="shooter-countdown" class="game-overlay countdown-overlay" hidden><p class="game-countdown" id="shooter-count" tabindex="-1" role="status"></p></div>
+          <div id="shooter-paused" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="shooter-paused-title" hidden>
+            <div class="game-dialog"><h2 id="shooter-paused-title">Permainan dijeda</h2><div class="actions"><button type="button" id="shooter-continue" class="button game-primary">Continue</button><button type="button" id="shooter-restart" class="button game-button">Restart</button><a href="#katalog" class="button game-button">Katalog</a></div></div>
+          </div>
+          <div id="shooter-result" class="game-overlay" role="dialog" aria-modal="true" aria-labelledby="shooter-result-title" hidden>
+            <div class="game-dialog result-dialog">
+              <h2 id="shooter-result-title" tabindex="-1">Hasil akhir</h2><dl class="game-summary" id="shooter-summary"></dl>
+              <h3>Shoot history</h3><p id="result-history-empty">Belum ada tembakan.</p><ol id="result-history" class="result-history" reversed></ol>
+              <div class="actions"><button type="button" id="shooter-play-again" class="button game-primary">Play Again</button><a href="#katalog" class="button game-button">Katalog</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="katalog" aria-labelledby="catalog-title">
+      <div class="catalog-hero">
+        <div class="hero-copy">
+          <p class="hero-label">Paket latihan siswa SMK TI</p>
+          <h1 id="catalog-title" tabindex="-1">Web<br>Technologies<span>.</span></h1>
+          <p>25 soal praktik HTML, CSS, dan JavaScript dalam 15 demo interaktif.</p>
+          <a class="button hero-button" href="#latihan">Jelajahi latihan <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-grid"></div>
+          <div class="art-orbit outer"></div><div class="art-orbit inner"></div>
+          <div class="art-browser"><div class="art-browser-bar"><i></i><i></i><i></i></div><div class="art-code"><span>&lt;</span><b>/</b><span>&gt;</span></div></div>
+          <div class="art-tile art-tile-top">✳</div><div class="art-tile art-tile-bottom">↗</div>
+          <span class="art-spark spark-one">+</span><span class="art-spark spark-two">+</span>
+        </div>
+      </div>
+      <noscript><p class="noscript-note">Aktifkan JavaScript untuk menjalankan demo interaktif. <a href="#loader">Loader CSS</a> bisa dibuka langsung.</p></noscript>
+      <div class="catalog-content">
+        <h2 id="latihan" tabindex="-1">Katalog latihan</h2>
+        <section class="catalog-group" aria-labelledby="group-a">
+          <div class="group-heading"><span class="group-letter" aria-hidden="true">A</span><h3 id="group-a">HTML, CSS &amp; Antarmuka</h3></div>
+          <ul class="exercise-grid">
+            <li><a href="#messenger"><span class="card-number">01 · 02 · 03</span><strong>Messenger</strong><span class="card-description">Daftar percakapan, ruang chat, dan kirim pesan</span><span class="card-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="#loader"><span class="card-number">04</span><strong>CSS Loading Animation</strong><span class="card-description">Animasi loader empat warna</span><span class="card-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="#timer"><span class="card-number">05</span><strong>Digital Timer</strong><span class="card-description">Detik, sentidetik, dan kontrol waktu</span><span class="card-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="#canvas-gerak"><span class="card-number">06</span><strong>Canvas Animation</strong><span class="card-description">Gerak lingkaran secara horizontal</span><span class="card-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="#transisi-gambar"><span class="card-number">07</span><strong>Image Card Transition</strong><span class="card-description">Transisi dari 15 potongan gambar</span><span class="card-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="#profil"><span class="card-number">08</span><strong>Profil Peserta</strong><span class="card-description">Layout responsif dan HTML semantik</span><span class="card-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="#pendaftaran"><span class="card-number">09</span><strong>Form Pendaftaran</strong><span class="card-description">Validasi dan ringkasan data peserta</span><span class="card-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="#galeri"><span class="card-number">10</span><strong>Galeri Multimedia</strong><span class="card-description">Grid gambar, pemutar audio, dan video</span><span class="card-arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </section>
+        <section class="catalog-group group-b" aria-labelledby="group-b">
+          <div class="group-heading"><span class="group-letter" aria-hidden="true">B</span><h3 id="group-b">JavaScript, DOM &amp; Visualisasi Data</h3></div>
+          <ul class="exercise-grid">
+            <li><a href="#pointer"><span class="card-number">11</span><strong>Custom Mouse Pointer</strong><span class="card-description">Kursor khusus di dalam area demo</span><span class="card-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="#ripple"><span class="card-number">12</span><strong>Click Ripple Animation</strong><span class="card-description">Efek gelombang tepat di titik klik</span><span class="card-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="#canvas-hover"><span class="card-number">13</span><strong>Canvas Hover</strong><span class="card-description">Bola mengikuti posisi pointer</span><span class="card-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="#grafik"><span class="card-number">14</span><strong>Dynamic Bar Chart</strong><span class="card-description">Grafik batang dengan data acak</span><span class="card-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="#tabel"><span class="card-number">15</span><strong>Tabel dan Pencarian</strong><span class="card-description">Cari nama dan filter asal sekolah</span><span class="card-arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </section>
+        <div class="catalog-games">
+          <section class="catalog-group group-c" aria-labelledby="group-c">
+            <div class="group-heading"><span class="group-letter" aria-hidden="true">C</span><h3 id="group-c">Game Development</h3></div>
+            <ul class="exercise-grid"><li><a href="#virus-slayer"><span class="card-number">16 · 17 · 18 · 19 · 20</span><strong>Virus Slayer</strong><span class="card-description">Countdown, empat lane, kontrol, skor, dan restart</span><span class="card-arrow" aria-hidden="true">↗</span></a></li></ul>
+          </section>
+          <section class="catalog-group group-d" aria-labelledby="group-d">
+            <div class="group-heading"><span class="group-letter" aria-hidden="true">D</span><h3 id="group-d">Game Development</h3></div>
+            <ul class="exercise-grid"><li><a href="#target-practice"><span class="card-number">21 · 22 · 23 · 24 · 25</span><strong>Target Practice</strong><span class="card-description">Level, target acak, skor, dan riwayat tembakan</span><span class="card-arrow" aria-hidden="true">↗</span></a></li></ul>
+          </section>
+        </div>
+      </div>
+      <footer class="site-footer"><a class="brand" href="#katalog"><span class="brand-mark" aria-hidden="true">↗</span> Lab Web</a><span>25 soal · Web Technologies</span></footer>
+    </section>
+  </main>
+</body>
+</html>
