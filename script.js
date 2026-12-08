@@ -1375,13 +1375,37 @@ function initializeSupervisorMode() {
     dialog.scrollTop = 0;
   }
 
+  function reviewResponse(response) {
+    const question = questions[response.questionId - 1];
+    const matchesQuestion = question?.id === response.questionId &&
+      question.prompt === response.prompt &&
+      (question.code ?? "") === (response.code ?? "");
+    const key = matchesQuestion ? question.options[question.correctOption] : null;
+    const choice = response.selectedOption;
+    if (choice === null) return { status: "unanswered", label: "Kosong", key };
+
+    // The letter in the report reflects that student's shuffled option order.
+    const index = matchesQuestion ? question.options.indexOf(choice.text) : -1;
+    if (index === -1 || (choice.id !== undefined && choice.id !== index + 1)) {
+      return { status: "unverified", label: "Belum terverifikasi", key };
+    }
+    return index === question.correctOption
+      ? { status: "correct", label: "Benar", key }
+      : { status: "incorrect", label: "Salah", key };
+  }
+
   function renderResponse(response) {
+    const review = reviewResponse(response);
     const item = document.createElement("li");
     item.className = "supervisor-response";
-    item.append(
+    item.dataset.status = review.status;
+    const header = document.createElement("div");
+    header.className = "supervisor-response-header";
+    header.append(
       textElement("p", "Soal " + numberFormatter.format(response.questionId) + " · " + response.topic, "supervisor-response-topic"),
-      textElement("p", response.prompt, "supervisor-response-prompt")
+      textElement("span", review.label, "supervisor-response-status")
     );
+    item.append(header, textElement("p", response.prompt, "supervisor-response-prompt"));
     if (response.code) {
       const pre = document.createElement("pre");
       pre.className = "question-example";
@@ -1393,11 +1417,20 @@ function initializeSupervisorMode() {
 
     const answer = document.createElement("dl");
     answer.className = "supervisor-response-answer";
+    const selected = document.createElement("div");
+    selected.className = "supervisor-answer-choice";
     const choice = response.selectedOption;
-    answer.append(
+    selected.append(
       textElement("dt", "Jawaban peserta"),
       textElement("dd", choice ? choice.letter + ". " + choice.text : "Tidak dijawab")
     );
+    const correct = document.createElement("div");
+    correct.className = "supervisor-answer-key";
+    correct.append(
+      textElement("dt", "Jawaban benar"),
+      textElement("dd", review.key ?? "Kunci belum tersedia untuk soal ini.")
+    );
+    answer.append(selected, correct);
     item.append(answer);
     return item;
   }

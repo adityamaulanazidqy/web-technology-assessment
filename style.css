@@ -514,10 +514,31 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .supervisor-breakdown dd { font: 720 .97rem/1.4 var(--mono); }
 .supervisor-responses { display: grid; gap: 8px; margin: 8px 0 0; }
 .supervisor-response { min-width: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.supervisor-response-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 8px; }
 .supervisor-response-topic { color: var(--forest); font-size: .77rem; font-weight: 750; overflow-wrap: anywhere; }
+.supervisor-response-status {
+  padding: 2px 7px;
+  border-radius: 5px;
+  color: var(--muted);
+  background: #edf0e8;
+  font-size: .73rem;
+  font-weight: 730;
+}
+.supervisor-response[data-status="correct"] .supervisor-response-status { color: #225331; background: #dcefdc; }
+.supervisor-response[data-status="incorrect"] .supervisor-response-status { color: #802930; background: #f8e4e3; }
+.supervisor-response[data-status="unverified"] .supervisor-response-status { color: #64451c; background: #fff0d8; }
 .supervisor-response-prompt { margin-top: 5px; font-size: .88rem; line-height: 1.5; overflow-wrap: anywhere; }
 .supervisor-response .question-example { margin-top: 7px; }
-.supervisor-response-answer { margin-top: 7px; font-size: .84rem; overflow-wrap: anywhere; }
+.supervisor-response-answer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+  margin-top: 7px;
+  font-size: .84rem;
+  overflow-wrap: anywhere;
+}
+.supervisor-response-answer > div { padding: 6px 8px; border-radius: 6px; background: #f4f5ef; }
+.supervisor-response-answer .supervisor-answer-key { background: #eaf2e5; }
 .supervisor-response-answer dt { color: var(--muted); font-size: .76rem; }
 .supervisor-response-answer dd { margin-top: 2px; color: var(--forest-dark); font-weight: 680; }
 
@@ -535,6 +556,7 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
   .supervisor-results { grid-template-columns: minmax(0, 1fr); }
   .supervisor-participants { position: static; }
   .supervisor-report-list { max-height: 175px; }
+  .supervisor-response-answer { grid-template-columns: minmax(0, 1fr); }
   .intro-grid, .exam-layout, .result-layout { grid-template-columns: minmax(0, 1fr); }
   .intro-grid { gap: 17px; }
   .intro-content h1 { font-size: clamp(2.875rem, 10vw, 4.5rem); }
