@@ -2,16 +2,20 @@
 
 const EXAM_ID = "lks-web-technologies-jombang-2027";
 const SCHEMA_VERSION = 1;
-const STORAGE_KEY = EXAM_ID + ":attempt:v1";
-const TIME_LIMIT_MS = 60 * 60 * 1000;
-const POINTS_PER_QUESTION = 4;
+const ATTEMPT_VERSION = 2;
+const STORAGE_KEY = EXAM_ID + ":attempt:v" + ATTEMPT_VERSION;
+const TIME_LIMIT_MS = 5 * 60 * 60 * 1000;
+const POINTS_PER_QUESTION = 2;
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 
 const groups = [
   "Bagian A · HTML, CSS, dan Antarmuka",
   "Bagian B · JavaScript, DOM, dan Visualisasi Data",
   "Bagian C · Virus Slayer",
-  "Bagian D · Target Practice"
+  "Bagian D · Target Practice",
+  "Bagian E · PHP Native",
+  "Bagian F · MySQL dan SQL",
+  "Bagian G · REST API dan Frontend"
 ];
 
 // correctOption is the zero-based index in the authored options, before shuffling.
@@ -285,6 +289,276 @@ const questions = [
       "Batasi waktu pada nol, tutup arena tanpa menampilkan hasil, lalu mulai ulang otomatis dengan skor sebelumnya."
     ],
     correctOption: 2
+  },
+  {
+    id: 26, topic: "PHP Calendar · Tanggal di zona waktu sekolah",
+    prompt: "Kalender sekolah di Jombang menggunakan WIB. Tampilan menampilkan bulan dan tahun, lalu angka tanggal yang akan disorot. Apa keluaran PHP berikut?",
+    code: "$utc = new DateTimeImmutable('2027-02-28T18:30:00+00:00');\n$wib = $utc->setTimezone(new DateTimeZone('Asia/Jakarta'));\necho $wib->format('m/Y - d');",
+    options: ["02/2027 - 28", "03/2027 - 01", "03/2027 - 02", "02/2027 - 01"],
+    correctOption: 1
+  },
+  {
+    id: 27, topic: "PHP Calendar · Kolom hari",
+    prompt: "Kolom kalender dimulai dari Senin dan berakhir pada Minggu. Dalam PHP, format('N') memberi angka 1 untuk Senin sampai 7 untuk Minggu. Tanggal 1 Mei 2027 jatuh pada Sabtu. Berapa sel kosong sebelum angka 1 yang dihitung kode ini?",
+    code: "$first = new DateTimeImmutable('2027-05-01');\necho (int) $first->format('N') - 1;",
+    options: ["0 sel", "4 sel", "5 sel", "6 sel"],
+    correctOption: 2
+  },
+  {
+    id: 28, topic: "PHP Native · Parameter kalender",
+    prompt: "Tombol bulan berikutnya membuka URL di bawah menggunakan tautan biasa. Ekspresi PHP mana yang membaca nilai bulan dari query string sebelum tervalidasi sebagai bilangan 1–12?",
+    code: "/calendar.php?month=7&year=2027",
+    options: [
+      "$_GET['month'] ?? null",
+      "$_POST['month'] ?? null",
+      "$_SERVER['month'] ?? null",
+      "$_SESSION['month'] ?? null"
+    ],
+    correctOption: 0
+  },
+  {
+    id: 29, topic: "PHP Native · Validasi form",
+    prompt: "Server memvalidasi form pendaftaran sebelum menyimpan. spot_id harus bilangan bulat positif dan date harus tanggal kalender yang sah dengan format YYYY-MM-DD. Pasangan mana yang lolos kedua aturan?",
+    options: [
+      "spot_id = 0 dan date = 2027-02-28",
+      "spot_id = 4 dan date = 2027-02-30",
+      "spot_id = 4 dan date = 2027-2-28",
+      "spot_id = 4 dan date = 2027-02-28"
+    ],
+    correctOption: 3
+  },
+  {
+    id: 30, topic: "PHP Native · Sesi pengguna",
+    prompt: "Setelah login berhasil, aplikasi sudah menyimpan ID peserta di $_SESSION['participant_id']. Pada permintaan berikutnya ke dashboard, file PHP belum membuka sesi dan belum mengirim keluaran. Bagaimana membaca identitas peserta dari sesi tersebut?",
+    options: [
+      "Panggil session_start(), lalu baca $_GET['participant_id'].",
+      "Panggil session_start(), lalu baca $_SESSION['participant_id'] jika tersedia.",
+      "Panggil session_id(), lalu gunakan ID sesi sebagai ID peserta.",
+      "Baca $_SESSION['participant_id'] terlebih dahulu, lalu panggil session_start() jika nilainya kosong."
+    ],
+    correctOption: 1
+  },
+  {
+    id: 31, topic: "Konversi XML ke JSON",
+    prompt: "Konverter PHP membaca XML berikut. Ekspresi (string) dipakai untuk mempertahankan isi elemen sebagai teks. Apa JSON yang dihasilkan?",
+    code: "$xml = simplexml_load_string('<spot><name>Melati</name><capacity>15</capacity></spot>');\necho json_encode([\n  'name' => (string) $xml->name,\n  'capacity' => (string) $xml->capacity\n]);",
+    options: [
+      '{"name":"Melati","capacity":15}',
+      '{"spot":{"name":"Melati","capacity":"15"}}',
+      '{"name":["Melati"],"capacity":["15"]}',
+      '{"name":"Melati","capacity":"15"}'
+    ],
+    correctOption: 3
+  },
+  {
+    id: 32, topic: "PHP Native · XML yang gagal diparse",
+    prompt: "Konverter menerima teks XML dan menyimpan hasil parsing dalam $xml. Saat parsing gagal, respons harus berisi pesan kesalahan yang terstruktur dan proses konversi berhenti. Pemeriksaan mana yang sesuai?",
+    code: "libxml_use_internal_errors(true);\n$xml = simplexml_load_string($input);",
+    options: [
+      "Lanjutkan konversi selama isset($xml) bernilai true.",
+      "Perlakukan setiap $xml yang bukan null sebagai dokumen yang valid.",
+      "Jika $xml === false, kirim pesan kesalahan JSON dan hentikan pemrosesan.",
+      "Jika hasil json_encode($xml) adalah string kosong, kembalikan XML asli sebagai JSON."
+    ],
+    correctOption: 2
+  },
+  {
+    id: 33, topic: "PHP Native · Respons JSON",
+    prompt: "Endpoint native PHP memiliki array $data dan belum mengirim keluaran. Frontend mengharapkan tipe media JSON dan isi respons berupa JSON yang valid. Pasangan instruksi mana yang sesuai?",
+    options: [
+      "header('Content-Type: application/json'); echo json_encode($data);",
+      "header('Content-Type: application/json'); print_r($data);",
+      "header('Content-Type: application/xml'); echo json_encode($data);",
+      "header('Content-Type: application/json'); echo serialize($data);"
+    ],
+    correctOption: 0
+  },
+  {
+    id: 34, topic: "PHP Native · Prepared statement PDO",
+    prompt: "Variabel $spotId sudah divalidasi sebagai bilangan bulat positif. Query PDO berikut memiliki satu parameter bernama spot_id. Baris mana yang menjalankan query sambil mengikat nilai tersebut ke parameter yang benar?",
+    code: "$stmt = $pdo->prepare('SELECT name FROM spots WHERE id = :spot_id');",
+    options: [
+      "$stmt->execute(['id' => $spotId]);",
+      "$stmt->bindValue(':spot_id', $spotId, PDO::PARAM_INT);",
+      "$stmt->execute(['spot_id' => $spotId]);",
+      "$pdo->query('SELECT name FROM spots WHERE id = :spot_id');"
+    ],
+    correctOption: 2
+  },
+  {
+    id: 35, topic: "PHP Native · Array dan pengecekan status",
+    prompt: "Dashboard menghitung konsultasi yang statusnya persis accepted. Data status dan kode yang digunakan terlihat di bawah. Berapa angka yang ditampilkan?",
+    code: "$statuses = ['pending', 'accepted', 'rejected', 'accepted'];\n$total = 0;\nforeach ($statuses as $status) {\n    if ($status === 'accepted') {\n        $total++;\n    }\n}\necho $total;",
+    options: ["1", "2", "3", "4"],
+    correctOption: 1
+  },
+  {
+    id: 36, topic: "MySQL · Relasi wilayah dan lokasi",
+    prompt: "Satu wilayah dapat memiliki banyak lokasi. Setiap lokasi wajib merujuk pada satu wilayah yang sudah ada, dan banyak lokasi boleh memiliki regional_id yang sama. Kolom id pada kedua tabel adalah primary key. Aturan mana yang tepat?",
+    code: "regions(id, name)\nspots(id, name, regional_id)",
+    options: [
+      "Jadikan spots.regional_id sebagai kolom UNIQUE tanpa foreign key.",
+      "Tambahkan foreign key regions.id yang merujuk ke spots.id.",
+      "Tambahkan foreign key spots.id yang merujuk ke regions.id.",
+      "Jadikan spots.regional_id NOT NULL dan tambahkan foreign key yang merujuk ke regions.id."
+    ],
+    correctOption: 3
+  },
+  {
+    id: 37, topic: "MySQL · Tipe data",
+    prompt: "Tabel menyimpan appointment_date sebagai tanggal tanpa jam dan capacity sebagai jumlah slot, termasuk nol. Tipe data mana yang paling sesuai dengan kedua nilai tersebut?",
+    options: [
+      "DATE untuk appointment_date dan INT UNSIGNED untuk capacity.",
+      "DATE untuk appointment_date dan DECIMAL(6,2) untuk capacity.",
+      "TIME untuk appointment_date dan INT UNSIGNED untuk capacity.",
+      "TIMESTAMP untuk appointment_date dan VARCHAR(10) untuk capacity."
+    ],
+    correctOption: 0
+  },
+  {
+    id: 38, topic: "SQL · Filter wilayah dan layanan",
+    prompt: "Tabel spots memiliki kolom id, name, regional_id, dan serve. Nilai serve 1 melayani dosis pertama, 2 melayani dosis kedua, dan 3 melayani keduanya. Kondisi WHERE mana yang memilih semua lokasi di wilayah 7 yang dapat melayani dosis kedua?",
+    options: [
+      "WHERE regional_id = 7 AND serve = 2",
+      "WHERE regional_id = 7 OR serve IN (2, 3)",
+      "WHERE regional_id = 7 AND serve IN (2, 3)",
+      "WHERE regional_id = 7 AND serve IN (1, 2)"
+    ],
+    correctOption: 2
+  },
+  {
+    id: 39, topic: "SQL · Menggabungkan pendaftaran dan lokasi",
+    prompt: "Laporan mengembalikan nomor pendaftaran dan nama lokasi untuk semua pendaftaran yang memiliki lokasi terkait. Setiap vaccinations.spot_id dapat muncul berkali-kali karena satu lokasi melayani banyak pendaftaran. Query mana yang benar?",
+    code: "spots(id, name)\nvaccinations(id, participant_id, spot_id, appointment_date)",
+    options: [
+      "SELECT v.id, s.name FROM vaccinations v JOIN spots s ON s.id = v.id;",
+      "SELECT v.id, s.name FROM vaccinations v JOIN spots s ON s.id = v.spot_id;",
+      "SELECT v.id, s.name FROM vaccinations v JOIN spots s ON s.id = v.participant_id;",
+      "SELECT v.id, s.name FROM vaccinations v CROSS JOIN spots s;"
+    ],
+    correctOption: 1
+  },
+  {
+    id: 40, topic: "SQL · Lokasi tanpa pendaftaran",
+    prompt: "Laporan harus menampilkan tepat satu baris untuk setiap lokasi, termasuk lokasi yang belum memiliki pendaftaran. Kolom jumlah untuk lokasi kosong harus bernilai 0. Query mana yang sesuai?",
+    code: "spots(id, name)\nvaccinations(id, spot_id)\nspots.id dan vaccinations.id adalah primary key.",
+    options: [
+      "SELECT s.id, COUNT(*) FROM spots s LEFT JOIN vaccinations v ON v.spot_id = s.id GROUP BY s.id;",
+      "SELECT s.id, COUNT(v.id) FROM spots s INNER JOIN vaccinations v ON v.spot_id = s.id GROUP BY s.id;",
+      "SELECT s.id, COUNT(s.id) FROM spots s LEFT JOIN vaccinations v ON v.spot_id = s.id GROUP BY s.id;",
+      "SELECT s.id, COUNT(v.id) FROM spots s LEFT JOIN vaccinations v ON v.spot_id = s.id GROUP BY s.id;"
+    ],
+    correctOption: 3
+  },
+  {
+    id: 41, topic: "SQL · Pendaftaran per lokasi dan tanggal",
+    prompt: "Tabel vaccinations menyimpan satu baris untuk setiap pendaftaran. Query mana yang menghitung jumlah pendaftaran khusus untuk lokasi 4 pada 21 Juli 2027?",
+    code: "vaccinations(id, participant_id, spot_id, appointment_date)",
+    options: [
+      "SELECT COUNT(*) FROM vaccinations WHERE spot_id = 4 AND appointment_date = '2027-07-21';",
+      "SELECT COUNT(*) FROM vaccinations WHERE spot_id = 4 OR appointment_date = '2027-07-21';",
+      "SELECT COUNT(DISTINCT spot_id) FROM vaccinations WHERE spot_id = 4 AND appointment_date = '2027-07-21';",
+      "SELECT COUNT(*) FROM vaccinations WHERE spot_id = 4 AND appointment_date >= '2027-07-21';"
+    ],
+    correctOption: 0
+  },
+  {
+    id: 42, topic: "SQL · Ringkasan kelompok",
+    prompt: "Pengawas ingin daftar lokasi yang menerima sedikitnya dua pendaftaran pada 21 Juli 2027. Hasil memuat ID lokasi dan jumlah pendaftarannya. Query mana yang sesuai?",
+    code: "vaccinations(id, spot_id, appointment_date)",
+    options: [
+      "SELECT spot_id, COUNT(*) FROM vaccinations WHERE appointment_date = '2027-07-21' GROUP BY spot_id HAVING COUNT(*) > 2;",
+      "SELECT spot_id, COUNT(*) FROM vaccinations WHERE appointment_date = '2027-07-21' GROUP BY spot_id HAVING COUNT(*) >= 2;",
+      "SELECT spot_id, COUNT(*) FROM vaccinations GROUP BY spot_id HAVING COUNT(*) >= 2;",
+      "SELECT spot_id, COUNT(*) FROM vaccinations WHERE appointment_date = '2027-07-21' GROUP BY spot_id;"
+    ],
+    correctOption: 1
+  },
+  {
+    id: 43, topic: "SQL · Menambah pendaftaran",
+    prompt: "Tabel vaccinations memiliki id yang diisi otomatis. Peserta 12 mendaftar dosis ke-1 di lokasi 4 pada 21 Juli 2027. Pernyataan mana yang menambahkan satu baris dengan pemetaan data yang benar?",
+    options: [
+      "INSERT INTO vaccinations (participant_id, spot_id, dose, appointment_date) VALUES (4, 12, 1, '2027-07-21');",
+      "INSERT INTO vaccinations (participant_id, spot_id, dose, appointment_date) VALUES (12, 4, 2, '2027-07-21');",
+      "INSERT INTO vaccinations (participant_id, dose, spot_id, appointment_date) VALUES (12, 4, 1, '2027-07-21');",
+      "INSERT INTO vaccinations (participant_id, spot_id, dose, appointment_date) VALUES (12, 4, 1, '2027-07-21');"
+    ],
+    correctOption: 3
+  },
+  {
+    id: 44, topic: "SQL · Memperbarui status",
+    prompt: "Pada tabel konsultasi, id adalah primary key. Dokter menyetujui konsultasi nomor 17 milik peserta 8. Peserta tersebut dapat memiliki riwayat konsultasi lain. Pernyataan mana yang memperbarui hanya konsultasi nomor 17?",
+    code: "consultations(id, participant_id, status)",
+    options: [
+      "UPDATE consultations SET status = 'accepted' WHERE id = 17;",
+      "UPDATE consultations SET status = 'accepted' WHERE participant_id = 8;",
+      "UPDATE consultations SET status = 'accepted' WHERE status = 'pending';",
+      "UPDATE consultations SET status = 'accepted' WHERE participant_id = 17;"
+    ],
+    correctOption: 0
+  },
+  {
+    id: 45, topic: "MySQL · Batasan unik gabungan",
+    prompt: "Kolom participant_id dan dose keduanya NOT NULL. Peserta yang sama boleh mendaftar dosis berbeda, dan banyak peserta boleh mengambil dosis yang sama. Batasan mana yang mencegah peserta yang sama mendaftar dosis yang sama dua kali?",
+    options: [
+      "UNIQUE (participant_id)",
+      "UNIQUE (dose)",
+      "UNIQUE (participant_id, dose)",
+      "UNIQUE (participant_id, dose, appointment_date)"
+    ],
+    correctOption: 2
+  },
+  {
+    id: 46, topic: "REST API · Permintaan login",
+    prompt: "Frontend pendaftaran harus mengirim id_card_number dan password dari form login agar server dapat memeriksanya. Kontrak API menentukan rute /api/v1/auth/login. Permintaan mana yang mengikuti kontrak tersebut?",
+    options: [
+      "GET /api/v1/auth/login tanpa isi permintaan.",
+      "POST /api/v1/auth/login dengan id_card_number dan password pada body.",
+      "POST /api/v1/auth/logout dengan id_card_number dan password pada body.",
+      "POST /api/v1/consultations dengan id_card_number dan password pada body."
+    ],
+    correctOption: 1
+  },
+  {
+    id: 47, topic: "REST API · Membaca dan mengajukan konsultasi",
+    prompt: "Rute /api/v1/consultations melayani status konsultasi peserta yang sudah login dan pengajuan konsultasi dari form. Pasangan metode mana yang sesuai untuk membaca status terlebih dahulu, lalu mengirim pengajuan baru?",
+    options: [
+      "GET untuk membaca status dan GET untuk mengirim pengajuan.",
+      "POST untuk membaca status dan GET untuk mengirim pengajuan.",
+      "POST untuk membaca status dan POST untuk mengirim pengajuan.",
+      "GET untuk membaca status dan POST untuk mengirim pengajuan."
+    ],
+    correctOption: 3
+  },
+  {
+    id: 48, topic: "Frontend · Status di dashboard",
+    prompt: "Peserta telah mengajukan konsultasi. API mengembalikan consultation.status bernilai pending. Pada alur pendaftaran, tautan registrasi baru dapat digunakan setelah persetujuan dokter. Apa yang sebaiknya ditampilkan dashboard?",
+    options: [
+      "Status menunggu persetujuan, dengan pendaftaran belum tersedia.",
+      "Status disetujui dan tautan pendaftaran aktif karena konsultasi sudah ada.",
+      "Status ditolak dan tautan pendaftaran aktif untuk memilih lokasi lain.",
+      "Status belum pernah mengajukan dan tautan pendaftaran langsung aktif."
+    ],
+    correctOption: 0
+  },
+  {
+    id: 49, topic: "REST API · Kapasitas pada tanggal terpilih",
+    prompt: "Peserta mengganti tanggal di halaman detail lokasi. Frontend meminta ulang detail dengan tanggal yang dipilih dan menerima data di bawah. Jika setiap pendaftaran mengisi satu slot dan tidak ada kuota tambahan, berapa slot masih tersedia pada tanggal tersebut?",
+    code: "GET /api/v1/spots/4?date=2027-07-21\n{\n  \"spot\": { \"id\": 4, \"capacity\": 15 },\n  \"vaccinations_count\": 12\n}",
+    options: ["0 slot", "12 slot", "3 slot", "15 slot"],
+    correctOption: 2
+  },
+  {
+    id: 50, topic: "Frontend · Pesan validasi API",
+    prompt: "Permintaan pendaftaran ditolak dengan respons di bawah. Setelah membaca JSON ke variabel result, frontend ingin menampilkan pesan yang spesifik untuk kolom tanggal. Nilai mana yang perlu dibaca?",
+    code: "HTTP 401\n{\n  \"message\": \"Invalid field\",\n  \"errors\": {\n    \"date\": [\"Gunakan format YYYY-MM-DD.\"],\n    \"spot_id\": [\"Pilih lokasi.\" ]\n  }\n}",
+    options: [
+      "result.message",
+      "result.errors.date[0]",
+      "result.errors.spot_id[0]",
+      "result.date"
+    ],
+    correctOption: 1
   }
 ];
 
@@ -321,7 +595,7 @@ function shuffledOptions() {
 
 function createAttempt(participant, now) {
   return {
-    version: SCHEMA_VERSION,
+    version: ATTEMPT_VERSION,
     id: crypto.randomUUID(),
     participant,
     startedAt: now,
@@ -344,7 +618,7 @@ function validIdentity(value) {
 }
 
 function isValidAttempt(value) {
-  if (!value || value.version !== SCHEMA_VERSION || !validIdentity(value.id)) return false;
+  if (!value || value.version !== ATTEMPT_VERSION || !validIdentity(value.id)) return false;
   if (!validIdentity(value.participant?.name) || !validIdentity(value.participant?.className)) return false;
   if (!Number.isSafeInteger(value.startedAt) || value.deadlineAt !== value.startedAt + TIME_LIMIT_MS) return false;
   if (!Number.isInteger(value.currentIndex) || value.currentIndex < 0 || value.currentIndex >= questions.length) return false;
@@ -442,7 +716,10 @@ function getQuestionGroup(questionId) {
   if (questionId <= 10) return groups[0];
   if (questionId <= 15) return groups[1];
   if (questionId <= 20) return groups[2];
-  return groups[3];
+  if (questionId <= 25) return groups[3];
+  if (questionId <= 35) return groups[4];
+  if (questionId <= 45) return groups[5];
+  return groups[6];
 }
 
 function renderAttempt(next) {
@@ -573,8 +850,9 @@ function renderQuestionList() {
 function renderClock() {
   const remaining = Math.max(0, Math.min(TIME_LIMIT_MS, attempt.deadlineAt - Date.now()));
   const seconds = Math.ceil(remaining / 1000);
-  const minutes = Math.floor(seconds / 60);
-  const text = numberFormatter.format(minutes) + ":" + numberFormatter.format(seconds % 60);
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  const text = [hours, minutes, seconds % 60].map((part) => numberFormatter.format(part)).join(":");
   const display = get("clock-value");
   if (display.textContent !== text) {
     display.textContent = text;

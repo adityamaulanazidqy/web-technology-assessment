@@ -44,15 +44,15 @@
         </header>
 
         <dl class="exam-facts">
-          <div><dt>Soal pilihan ganda</dt><dd>25</dd></div>
-          <div><dt>Menit pengerjaan</dt><dd>60</dd></div>
+          <div><dt>Soal pilihan ganda</dt><dd>50</dd></div>
+          <div><dt>Jam pengerjaan</dt><dd>5</dd></div>
           <div><dt>Nilai maksimum</dt><dd>100</dd></div>
         </dl>
 
         <section class="intro-guide" aria-labelledby="guide-title">
           <h2 id="guide-title">Ketentuan pengerjaan</h2>
           <ul>
-            <li>Setiap soal memiliki satu jawaban benar yang bernilai 4 poin.</li>
+            <li>Setiap soal memiliki satu jawaban benar yang bernilai 2 poin.</li>
             <li>Progres tersimpan di browser ini. Gunakan browser dan profil yang sama jika perlu membuka ulang halaman.</li>
             <li>Jawaban dikumpulkan otomatis saat waktu habis. Unduh hasil untuk diserahkan kepada pengawas.</li>
           </ul>
@@ -89,7 +89,7 @@
           <div class="toolbar-actions">
             <div class="exam-clock" id="exam-clock">
               <span>Sisa waktu</span>
-              <time id="clock-value" datetime="PT60M" role="timer">60:00</time>
+              <time id="clock-value" datetime="PT5H" role="timer">05:00:00</time>
             </div>
             <button class="button secondary finish-button" id="finish-button" type="button">Selesai ujian</button>
           </div>
@@ -124,10 +124,10 @@
         <aside class="question-sidebar" aria-labelledby="question-list-title">
           <div class="progress-heading">
             <h2 id="question-list-title">Daftar soal</h2>
-            <span id="answered-count" class="answered-count">0/25</span>
+            <span id="answered-count" class="answered-count">0/50</span>
           </div>
           <label class="sr-only" for="answer-progress">Jumlah soal terjawab</label>
-          <progress id="answer-progress" max="25" value="0">0 dari 25</progress>
+          <progress id="answer-progress" max="50" value="0">0 dari 50</progress>
           <nav aria-label="Navigasi nomor soal">
             <ol id="question-list" class="question-list"></ol>
           </nav>
