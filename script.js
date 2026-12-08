@@ -1113,12 +1113,16 @@ function renderQuestionList() {
   });
 }
 
+function formatDuration(seconds) {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  return [hours, minutes, seconds % 60].map((part) => numberFormatter.format(part)).join(":");
+}
+
 function renderClock() {
   const remaining = Math.max(0, Math.min(TIME_LIMIT_MS, attempt.deadlineAt - Date.now()));
   const seconds = Math.ceil(remaining / 1000);
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor(seconds / 60) % 60;
-  const text = [hours, minutes, seconds % 60].map((part) => numberFormatter.format(part)).join(":");
+  const text = formatDuration(seconds);
   const display = get("clock-value");
   if (display.textContent !== text) {
     display.textContent = text;
@@ -1256,6 +1260,287 @@ function downloadResult() {
     : current);
 }
 
+function isSupervisorResult(report) {
+  if (!report || report.schemaVersion !== SCHEMA_VERSION || report.examId !== EXAM_ID) return false;
+  if (!validIdentity(report.attemptId) || !validIdentity(report.participant?.name) ||
+    !validIdentity(report.participant?.className)) return false;
+  if (typeof report.submittedAt !== "string" || !Number.isFinite(Date.parse(report.submittedAt))) return false;
+  if (!Number.isSafeInteger(report.timeLimitSeconds) || report.timeLimitSeconds <= 0 ||
+    !Number.isSafeInteger(report.elapsedSeconds) || report.elapsedSeconds < 0 ||
+    report.elapsedSeconds > report.timeLimitSeconds) return false;
+
+  const { score, responses } = report;
+  if (!Array.isArray(responses) || ![25, 50, 75].includes(responses.length)) return false;
+  if (!score || ![score.total, score.maximum, score.correct, score.incorrect, score.unanswered]
+    .every((value) => Number.isSafeInteger(value) && value >= 0)) return false;
+  if (score.maximum === 0 || score.total > score.maximum ||
+    score.correct + score.incorrect + score.unanswered !== responses.length) return false;
+
+  const questionIds = new Set();
+  let unanswered = 0;
+  for (const response of responses) {
+    if (!response || !Number.isInteger(response.questionId) || response.questionId < 1 ||
+      response.questionId > responses.length || questionIds.has(response.questionId)) return false;
+    if (!validIdentity(response.topic) || !validIdentity(response.prompt) ||
+      (response.code !== undefined && typeof response.code !== "string")) return false;
+
+    questionIds.add(response.questionId);
+    const choice = response.selectedOption;
+    if (choice === null) {
+      unanswered += 1;
+    } else if (!choice || !OPTION_LETTERS.includes(choice.letter) || !validIdentity(choice.text)) {
+      return false;
+    }
+  }
+
+  return unanswered === score.unanswered;
+}
+
+async function readSupervisorResult(file) {
+  if (!/\.json$/i.test(file.name)) throw new Error("Pilih berkas dengan ekstensi .json.");
+  let content;
+  try {
+    content = await file.text();
+  } catch {
+    throw new Error("Berkas gagal dibaca.");
+  }
+
+  let report;
+  try {
+    report = JSON.parse(content);
+  } catch {
+    throw new Error("Format JSON rusak.");
+  }
+  if (!isSupervisorResult(report)) throw new Error("Data hasil ujian tidak valid atau versinya tidak didukung.");
+  return report;
+}
+
+function initializeSupervisorMode() {
+  const dialog = get("supervisor-dialog");
+  const closeButton = get("supervisor-close");
+  const auth = get("supervisor-auth");
+  const pin = get("supervisor-code");
+  const authError = get("supervisor-auth-error");
+  const workspace = get("supervisor-workspace");
+  const fileInput = get("supervisor-files");
+  const importStatus = get("supervisor-import-status");
+  const importErrors = get("supervisor-import-errors");
+  const empty = get("supervisor-empty");
+  const results = get("supervisor-results");
+  const reportList = get("supervisor-report-list");
+  const responses = get("supervisor-responses");
+  const fields = {
+    name: get("supervisor-report-name"),
+    file: get("supervisor-report-file"),
+    className: get("supervisor-report-class"),
+    date: get("supervisor-report-date"),
+    duration: get("supervisor-report-duration"),
+    score: get("supervisor-report-score"),
+    correct: get("supervisor-report-correct"),
+    incorrect: get("supervisor-report-incorrect"),
+    unanswered: get("supervisor-report-unanswered")
+  };
+  let session = null;
+
+  function textElement(tag, value, className = "") {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.textContent = value;
+    return element;
+  }
+
+  function clearAuthError() {
+    pin.removeAttribute("aria-invalid");
+    authError.textContent = "";
+  }
+
+  function lock() {
+    session = null;
+    delete dialog.dataset.unlocked;
+    closeButton.textContent = "Tutup";
+    auth.hidden = false;
+    auth.reset();
+    clearAuthError();
+    workspace.hidden = true;
+    fileInput.value = "";
+    fileInput.disabled = false;
+    importStatus.textContent = "";
+    importErrors.replaceChildren();
+    importErrors.hidden = true;
+    empty.hidden = false;
+    results.hidden = true;
+    reportList.replaceChildren();
+    responses.replaceChildren();
+    for (const field of Object.values(fields)) field.textContent = "";
+    dialog.scrollTop = 0;
+  }
+
+  function renderResponse(response) {
+    const item = document.createElement("li");
+    item.className = "supervisor-response";
+    item.append(
+      textElement("p", "Soal " + numberFormatter.format(response.questionId) + " · " + response.topic, "supervisor-response-topic"),
+      textElement("p", response.prompt, "supervisor-response-prompt")
+    );
+    if (response.code) {
+      const pre = document.createElement("pre");
+      pre.className = "question-example";
+      pre.tabIndex = 0;
+      pre.setAttribute("aria-label", "Potongan kode atau data soal " + response.questionId);
+      pre.append(textElement("code", response.code));
+      item.append(pre);
+    }
+
+    const answer = document.createElement("dl");
+    answer.className = "supervisor-response-answer";
+    const choice = response.selectedOption;
+    answer.append(
+      textElement("dt", "Jawaban peserta"),
+      textElement("dd", choice ? choice.letter + ". " + choice.text : "Tidak dijawab")
+    );
+    item.append(answer);
+    return item;
+  }
+
+  function showReport(id) {
+    if (!dialog.open || !session) return;
+    const entry = session.reports.get(id);
+    if (!entry) return;
+    const { report, filename } = entry;
+    session.selectedId = id;
+    for (const button of reportList.querySelectorAll("button[data-attempt-id]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.attemptId === id));
+    }
+
+    fields.name.textContent = report.participant.name;
+    fields.file.textContent = filename;
+    fields.className.textContent = report.participant.className;
+    fields.date.textContent = dateFormatter.format(Date.parse(report.submittedAt)) + " WIB";
+    fields.duration.textContent = formatDuration(report.elapsedSeconds);
+    fields.score.textContent = report.score.total + " / " + report.score.maximum;
+    fields.correct.textContent = report.score.correct;
+    fields.incorrect.textContent = report.score.incorrect;
+    fields.unanswered.textContent = report.score.unanswered;
+    responses.replaceChildren(...report.responses.slice()
+      .sort((a, b) => a.questionId - b.questionId)
+      .map(renderResponse));
+  }
+
+  function renderReportList() {
+    const list = document.createDocumentFragment();
+    for (const { report, filename } of session.reports.values()) {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "supervisor-report-button";
+      button.dataset.attemptId = report.attemptId;
+      button.title = filename;
+      button.setAttribute("aria-pressed", String(session.selectedId === report.attemptId));
+
+      const participant = document.createElement("span");
+      participant.append(textElement("strong", report.participant.name), textElement("small", report.participant.className));
+      button.append(participant, textElement("span", report.score.total + "/" + report.score.maximum, "supervisor-list-score"));
+      item.append(button);
+      list.append(item);
+    }
+    reportList.replaceChildren(list);
+    empty.hidden = true;
+    results.hidden = false;
+    if (session.selectedId === null) showReport(session.reports.keys().next().value);
+  }
+
+  get("supervisor-open").addEventListener("click", () => {
+    if (dialog.open) return;
+    lock();
+    dialog.showModal();
+    pin.focus();
+  });
+  closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => {
+    if (!dialog.open) lock();
+  });
+  window.addEventListener("pagehide", () => {
+    if (dialog.open) {
+      dialog.close();
+      lock();
+    }
+  });
+  pin.addEventListener("input", clearAuthError);
+  auth.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!dialog.open || session) return;
+    if (pin.value !== "12341234") {
+      pin.setAttribute("aria-invalid", "true");
+      authError.textContent = "Kode pengawas salah. Silakan coba lagi.";
+      pin.focus();
+      pin.select();
+      return;
+    }
+
+    session = { reports: new Map(), selectedId: null };
+    auth.reset();
+    clearAuthError();
+    auth.hidden = true;
+    dialog.dataset.unlocked = "";
+    closeButton.textContent = "Keluar";
+    fileInput.value = "";
+    workspace.hidden = false;
+    fileInput.focus();
+  });
+
+  fileInput.addEventListener("change", async () => {
+    if (!dialog.open || !session || fileInput.disabled) return;
+    const files = Array.from(fileInput.files);
+    fileInput.value = "";
+    if (files.length === 0) return;
+
+    const currentSession = session;
+    const restorePickerFocus = document.activeElement === fileInput;
+    if (restorePickerFocus) closeButton.focus({ preventScroll: true });
+    fileInput.disabled = true;
+    importStatus.textContent = "Membaca " + files.length + " berkas…";
+    importErrors.replaceChildren();
+    importErrors.hidden = true;
+    const imported = await Promise.allSettled(files.map(readSupervisorResult));
+    if (!dialog.open || session !== currentSession) return;
+
+    let added = 0;
+    let duplicates = 0;
+    const errors = [];
+    imported.forEach((result, index) => {
+      const filename = files[index].name;
+      if (result.status === "rejected") {
+        errors.push(textElement("li", filename + " — " + result.reason.message));
+        return;
+      }
+      const report = result.value;
+      if (session.reports.has(report.attemptId)) {
+        duplicates += 1;
+        return;
+      }
+      session.reports.set(report.attemptId, { report, filename });
+      added += 1;
+    });
+
+    if (added > 0) renderReportList();
+    const status = [added + " berkas berhasil ditambahkan."];
+    if (duplicates > 0) status.push(duplicates + " berkas duplikat dilewati.");
+    if (errors.length > 0) status.push(errors.length + " berkas gagal diimpor.");
+    importStatus.textContent = status.join(" ");
+    importErrors.replaceChildren(...errors);
+    importErrors.hidden = errors.length === 0;
+    fileInput.disabled = false;
+    if (restorePickerFocus && document.activeElement === closeButton) fileInput.focus();
+  });
+
+  reportList.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-attempt-id]");
+    if (!button) return;
+    showReport(button.dataset.attemptId);
+    fields.name.focus();
+  });
+}
+
 identityForm.addEventListener("input", (event) => {
   if (event.target === nameInput || event.target === classInput) event.target.setCustomValidity("");
 });
@@ -1320,4 +1605,5 @@ setInterval(() => {
   void changeAttempt(null, { passive: true });
 }, 250);
 
+initializeSupervisorMode();
 void changeAttempt(null, { probe: true });

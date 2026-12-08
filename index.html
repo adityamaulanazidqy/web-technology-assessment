@@ -18,7 +18,10 @@
         <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
         <span>Seleksi LKS <strong>2027</strong></span>
       </div>
-      <p class="header-region">Kabupaten Jombang</p>
+      <div class="header-actions">
+        <p class="header-region">Kabupaten Jombang</p>
+        <button id="supervisor-open" type="button" class="button secondary supervisor-entry" aria-haspopup="dialog">Mode Pengawas</button>
+      </div>
     </div>
   </header>
 
@@ -189,6 +192,74 @@
       <button type="submit" value="cancel" class="button secondary" autofocus>Batal</button>
       <button type="submit" value="reset" class="button primary">Mulai sesi baru</button>
     </form>
+  </dialog>
+
+  <dialog id="supervisor-dialog" class="supervisor-dialog" aria-labelledby="supervisor-title">
+    <header class="supervisor-header">
+      <h2 id="supervisor-title">Mode Pengawas</h2>
+      <button id="supervisor-close" type="button" class="button secondary">Tutup</button>
+    </header>
+
+    <form id="supervisor-auth" class="supervisor-auth">
+      <p>Masukkan kode pengawas untuk membuka hasil ujian.</p>
+      <div class="field">
+        <label for="supervisor-code">Kode pengawas</label>
+        <input type="password" id="supervisor-code" inputmode="numeric" autocomplete="off" aria-describedby="supervisor-auth-error" required>
+        <p id="supervisor-auth-error" class="supervisor-error" role="alert"></p>
+      </div>
+      <button type="submit" class="button primary">Masuk</button>
+    </form>
+
+    <div id="supervisor-workspace" class="supervisor-workspace" hidden>
+      <div class="supervisor-import">
+        <div class="field">
+          <p class="supervisor-import-title">Impor hasil ujian JSON</p>
+          <label class="supervisor-file-picker">
+            <input type="file" id="supervisor-files" accept=".json,application/json" multiple>
+            <span class="button secondary">Pilih berkas JSON</span>
+          </label>
+        </div>
+        <p id="supervisor-import-status" class="supervisor-status" role="status"></p>
+        <ul id="supervisor-import-errors" class="supervisor-import-errors supervisor-error" aria-label="Berkas yang gagal diimpor" hidden></ul>
+      </div>
+
+      <p id="supervisor-empty" class="supervisor-empty">Pilih satu atau beberapa berkas hasil ujian untuk melihat jawaban peserta.</p>
+
+      <div id="supervisor-results" class="supervisor-results" hidden>
+        <nav class="supervisor-participants" aria-labelledby="supervisor-participants-title">
+          <h3 id="supervisor-participants-title">Daftar hasil peserta</h3>
+          <ul id="supervisor-report-list" class="supervisor-report-list"></ul>
+        </nav>
+
+        <article class="supervisor-report" aria-labelledby="supervisor-report-name">
+          <header class="supervisor-report-header">
+            <div>
+              <h3 id="supervisor-report-name" tabindex="-1"></h3>
+              <p id="supervisor-report-file" class="supervisor-report-file"></p>
+            </div>
+            <div class="supervisor-score">
+              <span>Nilai tercatat</span>
+              <strong id="supervisor-report-score"></strong>
+            </div>
+          </header>
+
+          <dl class="supervisor-report-meta">
+            <div><dt>Kelas</dt><dd id="supervisor-report-class"></dd></div>
+            <div><dt>Waktu pengumpulan</dt><dd id="supervisor-report-date"></dd></div>
+            <div><dt>Lama pengerjaan</dt><dd id="supervisor-report-duration"></dd></div>
+          </dl>
+
+          <dl class="supervisor-breakdown">
+            <div><dt>Benar</dt><dd id="supervisor-report-correct"></dd></div>
+            <div><dt>Salah</dt><dd id="supervisor-report-incorrect"></dd></div>
+            <div><dt>Kosong</dt><dd id="supervisor-report-unanswered"></dd></div>
+          </dl>
+
+          <h4>Jawaban peserta</h4>
+          <ol id="supervisor-responses" class="supervisor-responses"></ol>
+        </article>
+      </div>
+    </div>
   </dialog>
 </body>
 </html>
