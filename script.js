@@ -397,36 +397,44 @@ function expireAttempt(saved, now) {
 
 // Each write reads the latest snapshot under an origin lock so tabs share one session.
 async function changeAttempt(change, { probe = false, passive = false } = {}) {
-  try {
-    if (!navigator.locks) throw new Error("Web Locks unavailable");
-    return await navigator.locks.request(STORAGE_KEY, () => {
-      const saved = readAttempt();
-      const now = Date.now();
-      if (probe && saved === null) {
-        const probeKey = STORAGE_KEY + ":probe";
-        localStorage.setItem(probeKey, "1");
-        localStorage.removeItem(probeKey);
-      }
-
-      const current = expireAttempt(saved, now);
-      const next = change ? change(current, now) : current;
-      if (next !== saved) {
-        if (next) localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-        else localStorage.removeItem(STORAGE_KEY);
-      }
-
-      if (!passive || next !== saved) hideStorageError();
-      renderAttempt(next);
-      if (probe || next !== null || !retryOperation) startButton.disabled = false;
-      return true;
-    });
-  } catch (error) {
+  function reportFailure(error) {
     if (renderedMode === "exam") {
       renderSelectedOption();
       get("answer-status").textContent = "";
     }
     if (!passive || !retryOperation) showStorageError(error, () => changeAttempt(change, { probe }));
     return false;
+  }
+
+  try {
+    if (!navigator.locks) throw new Error("Web Locks unavailable");
+    return await navigator.locks.request(STORAGE_KEY, () => {
+      try {
+        const saved = readAttempt();
+        const now = Date.now();
+        if (probe && saved === null) {
+          const probeKey = STORAGE_KEY + ":probe";
+          localStorage.setItem(probeKey, "1");
+          localStorage.removeItem(probeKey);
+        }
+
+        const current = expireAttempt(saved, now);
+        const next = change ? change(current, now) : current;
+        if (next !== saved) {
+          if (next) localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+          else localStorage.removeItem(STORAGE_KEY);
+        }
+
+        if (!passive || next !== saved) hideStorageError();
+        renderAttempt(next);
+        startButton.disabled = next === null && retryOperation !== null;
+        return true;
+      } catch (error) {
+        return reportFailure(error);
+      }
+    });
+  } catch (error) {
+    return reportFailure(error);
   }
 }
 
