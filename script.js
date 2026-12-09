@@ -4,7 +4,7 @@ const EXAM_ID = "lks-web-technologies-jombang-2027";
 const SCHEMA_VERSION = 1;
 const ATTEMPT_VERSION = 3;
 const STORAGE_KEY = EXAM_ID + ":attempt:v" + ATTEMPT_VERSION;
-const TIME_LIMIT_MS = 450 * 60 * 1000;
+const TIME_LIMIT_MS = 60 * 60 * 1000; // berapa jam?
 const POINTS_PER_QUESTION = 2;
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 
